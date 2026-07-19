@@ -26,6 +26,9 @@ migrate = Migrate(app, base)
 login_manager = LoginManager()
 login_manager.init_app(app)
 
+with app.app_context():
+    base.create_all()
+    
 print(uri)
 @login_manager.user_loader
 def login_2(user_id):
@@ -391,6 +394,4 @@ def historia():
         return redirect(url_for("erro", erro='dois'))
 
 if __name__ == "__main__":
-    with app.app_context():
-        base.create_all()
     app.run(debug=True)
