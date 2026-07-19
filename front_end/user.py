@@ -356,6 +356,7 @@ def gerente_funcionarios():
             lista_func = lista,
             user  = current_user
         )
+        
 
 @app.route('/erro/<string:erro>', methods = ["POST", "GET"])
 def erro(erro):
